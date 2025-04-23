@@ -1,0 +1,56 @@
+name: flutter_odonto
+description: "Projeto em flutter para criar aplicativo de odonto"
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.6 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.2
+  intl: ^0.18.1
+  url_launcher: ^6.2.4
+  
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^2.0.0
+
+
+flutter:
+
+  uses-material-design: true
+
+  generate: true
+
+  assets:
+    - assets/images/
+    - assets/images/icones/
+    - assets/images/urgencias/
+    - assets/images/urgencias/dente_quebrou/
+    - assets/images/urgencias/dente_movimentou/
+    - assets/images/urgencias/dente_entrou/
+    - assets/images/urgencias/dente_saiu/
+    - assets/images/urgencias/lesionou_machucou/
+    - assets/images/traumas/
+    - assets/images/traumas/como_prevenir/
+    - assets/images/traumas/consequencias_do_trauma/
+    - assets/images/traumas/consequencias_do_trauma/dentes_permanentes/
+    - assets/images/traumas/consequencias_do_trauma/dentes_permanentes/hipomineralizacao/
+    - assets/images/traumas/consequencias_do_trauma/dentes_permanentes/dilaceracao/
+    - assets/images/traumas/consequencias_do_trauma/dentes_permanentes/hipoplasia/
+    - assets/images/traumas/consequencias_do_trauma/dentes_de_leite/
+    - assets/images/traumas/consequencias_do_trauma/dentes_de_leite/ateracao_cor/
+    - assets/images/traumas/consequencias_do_trauma/dentes_de_leite/reabsorcao_da_raiz/
+    - assets/images/traumas/consequencias_do_trauma/dentes_de_leite/retencao_prolongada/
+    - lib/l10n/
