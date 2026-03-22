@@ -62,13 +62,6 @@ class _MyAppState extends State<MyApp> {
               AppLocalizations.of(context)!.appTitle,
           theme: AppTheme.lightTheme(),
           themeMode: widget.settingsController.themeMode,
-          builder: (context, child) {
-            return MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.linear(1.0)),
-              child: child!,
-            );
-          },
           onGenerateRoute: (RouteSettings routeSettings) {
             return MaterialPageRoute<void>(
               settings: routeSettings,

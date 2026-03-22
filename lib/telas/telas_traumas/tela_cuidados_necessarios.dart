@@ -62,12 +62,6 @@ class CuidadosNecessarios extends StatelessWidget {
             icon: Icons.biotech,
             backgroundColor: const Color(0xFFEFF5F3),
           ),
-          const SizedBox(height: 16),
-          GradientCtaButton(
-            label: 'Agendar Retorno',
-            icon: Icons.event_available,
-            onPressed: () {},
-          ),
         ],
       ),
     );

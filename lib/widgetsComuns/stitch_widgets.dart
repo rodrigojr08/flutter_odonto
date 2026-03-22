@@ -7,19 +7,48 @@ class StitchScreenShell extends StatelessWidget {
     super.key,
     this.title,
     this.showBack = false,
+    this.bottomAction,
     required this.child,
   });
 
   final String? title;
   final bool showBack;
+  final Widget? bottomAction;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        automaticallyImplyLeading: showBack,
+        automaticallyImplyLeading: false,
+        leading: showBack
+            ? Padding(
+                padding: const EdgeInsets.only(left: 8),
+                child: IconButton(
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppTheme.surfaceContainer,
+                    foregroundColor: AppTheme.primary,
+                  ),
+                  onPressed: () => Navigator.maybePop(context),
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                ),
+              )
+            : null,
         title: title == null ? null : Text(title!),
+        actions: [
+          IconButton(
+            style: IconButton.styleFrom(
+              backgroundColor: AppTheme.surfaceContainer,
+              foregroundColor: AppTheme.primary,
+            ),
+            onPressed: () => Navigator.of(context)
+                .pushNamedAndRemoveUntil('/home', (route) => false),
+            icon: const Icon(Icons.home_rounded),
+            tooltip: 'Home',
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -38,7 +67,7 @@ class StitchScreenShell extends StatelessWidget {
                     horizontalPadding,
                     16,
                     horizontalPadding,
-                    32,
+                    bottomAction == null ? 32 : 112,
                   ),
                   child: child,
                 ),
@@ -47,6 +76,21 @@ class StitchScreenShell extends StatelessWidget {
           },
         ),
       ),
+      bottomNavigationBar: bottomAction == null
+          ? null
+          : SafeArea(
+              top: false,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+                decoration: BoxDecoration(
+                  color: AppTheme.background,
+                  border: Border(
+                    top: BorderSide(color: AppTheme.surfaceContainer),
+                  ),
+                ),
+                child: bottomAction,
+              ),
+            ),
     );
   }
 }
@@ -64,32 +108,48 @@ class ReassuranceBadge extends StatelessWidget {
     final screenWidth = MediaQuery.sizeOf(context).width;
     final maxBadgeWidth = (screenWidth - 48).clamp(220.0, 560.0).toDouble();
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: maxBadgeWidth),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppTheme.secondaryFixedDim,
-          borderRadius: BorderRadius.circular(999),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.verified, size: 18, color: AppTheme.primary),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                  color: Color(0xFF0E4F68),
+    return Semantics(
+      label: label,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: maxBadgeWidth),
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppTheme.infoContainer,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 22,
+                height: 22,
+                decoration: const BoxDecoration(
+                  color: AppTheme.secondaryFixedDim,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: const Icon(
+                  Icons.verified,
+                  size: 14,
+                  color: AppTheme.primary,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(width: 10),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                    color: AppTheme.onInfo,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -102,11 +162,13 @@ class GradientCtaButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.height = 64,
   });
 
   final String label;
   final VoidCallback onPressed;
   final IconData? icon;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +201,7 @@ class GradientCtaButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
-          minimumSize: const Size.fromHeight(64),
+          minimumSize: Size.fromHeight(height),
         ),
       ),
     );
@@ -169,7 +231,7 @@ class DashboardActionCard extends StatelessWidget {
     final background =
         highlight ? AppTheme.tertiaryContainer : AppTheme.surface;
     final iconBg =
-        highlight ? const Color(0xFFFFD28B) : const Color(0xFFD9F5E8);
+        highlight ? AppTheme.urgentContainer : AppTheme.successContainer;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -183,63 +245,69 @@ class DashboardActionCard extends StatelessWidget {
                 )
             : Theme.of(context).textTheme.titleLarge;
 
-        return InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(28),
-          child: Ink(
-            decoration: BoxDecoration(
-              color: background,
-              borderRadius: BorderRadius.circular(28),
-            ),
-            padding: EdgeInsets.all(cardPadding),
-            child: Row(
-              children: [
-                imageAsset != null
-                    ? ClipOval(
-                        child: Image.asset(
-                          imageAsset!,
+        return Semantics(
+          button: true,
+          label: subtitle == null ? title : '$title, $subtitle',
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(28),
+            splashColor: AppTheme.primary.withAlpha(25),
+            highlightColor: AppTheme.primary.withAlpha(12),
+            child: Ink(
+              decoration: BoxDecoration(
+                color: background,
+                borderRadius: BorderRadius.circular(28),
+              ),
+              padding: EdgeInsets.all(cardPadding),
+              child: Row(
+                children: [
+                  imageAsset != null
+                      ? ClipOval(
+                          child: Image.asset(
+                            imageAsset!,
+                            width: iconSize,
+                            height: iconSize,
+                            fit: BoxFit.cover,
+                          ),
+                        )
+                      : Container(
                           width: iconSize,
                           height: iconSize,
-                          fit: BoxFit.cover,
+                          decoration: BoxDecoration(
+                            color: iconBg,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(icon, color: AppTheme.primary),
                         ),
-                      )
-                    : Container(
-                        width: iconSize,
-                        height: iconSize,
-                        decoration: BoxDecoration(
-                          color: iconBg,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(icon, color: AppTheme.primary),
-                      ),
-                SizedBox(width: compact ? 10 : 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        maxLines: compact ? 4 : 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: titleStyle,
-                      ),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 4),
+                  SizedBox(width: compact ? 10 : 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
-                          subtitle!,
-                          maxLines: compact ? 4 : 3,
+                          title,
+                          maxLines: compact ? 4 : 2,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodyMedium,
+                          style: titleStyle,
                         ),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            subtitle!,
+                            maxLines: compact ? 4 : 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
-                const Icon(
-                  Icons.chevron_right,
-                  color: AppTheme.onSurfaceVariant,
-                ),
-              ],
+                  const Icon(
+                    Icons.chevron_right,
+                    color: AppTheme.onSurfaceVariant,
+                  ),
+                ],
+              ),
             ),
           ),
         );
@@ -278,7 +346,7 @@ class StitchInfoCard extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: const BoxDecoration(
-                color: Color(0xFFD9F5E8),
+                color: AppTheme.successContainer,
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, color: AppTheme.primary),
@@ -330,7 +398,7 @@ class StitchStepCard extends StatelessWidget {
             width: 42,
             height: 42,
             decoration: const BoxDecoration(
-              color: Color(0xFFD8E8E2),
+              color: AppTheme.surfaceLow,
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
