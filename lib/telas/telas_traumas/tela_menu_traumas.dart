@@ -35,6 +35,7 @@ class TelaMenuTraumas extends StatelessWidget {
             icon: Icons.shield,
             title: l10n.textoBotaoInfoTraumaComoPrevenir,
             imageAsset: 'assets/images/traumas/1.jpeg',
+            highlight: true,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const PrevencaoTrauma()),
             ),
@@ -44,6 +45,7 @@ class TelaMenuTraumas extends StatelessWidget {
             icon: Icons.health_and_safety,
             title: l10n.textoBotaoInfoTraumaCuidados,
             imageAsset: 'assets/images/traumas/2.jpeg',
+            highlight: true,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const CuidadosNecessarios()),
             ),

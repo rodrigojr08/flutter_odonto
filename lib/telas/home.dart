@@ -42,7 +42,7 @@ class Home extends StatelessWidget {
           DashboardActionCard(
             icon: Icons.warning_amber_rounded,
             title: localizations.textoBotaoEmergencia,
-            subtitle: localizations.textoPrimeirosSocorrosAtencao,
+            subtitle: null,
             highlight: true,
             onTap: () => Navigator.restorablePushNamed(
               context,

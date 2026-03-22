@@ -63,6 +63,7 @@ class DenteSaiuMenu extends StatelessWidget {
             icon: Icons.child_friendly,
             title: l10n.textoPrimeirosSocorrosDenteSaiuTP7,
             imageAsset: 'assets/images/icones/icone_dente_de_leite.png',
+            highlight: true,
             onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -91,6 +92,7 @@ class DenteSaiuMenu extends StatelessWidget {
             icon: Icons.help_outline,
             title: l10n.textoPrimeirosSocorrosDenteSaiuTP15,
             imageAsset: 'assets/images/urgencias/dente_saiu/2.jpg',
+            highlight: true,
             onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute(

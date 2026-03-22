@@ -64,6 +64,7 @@ class DenteMovimentouMenu extends StatelessWidget {
             icon: Icons.child_friendly,
             title: l10n.textoPrimeirosSocorrosDenteMovimentouTP6,
             imageAsset: 'assets/images/icones/icone_dente_de_leite.png',
+            highlight: true,
             onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -93,6 +94,7 @@ class DenteMovimentouMenu extends StatelessWidget {
             icon: Icons.help_outline,
             title: l10n.textoPrimeirosSocorrosDenteMovimentouTP21,
             imageAsset: 'assets/images/urgencias/dente_movimentou/4.jpg',
+            highlight: true,
             onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
