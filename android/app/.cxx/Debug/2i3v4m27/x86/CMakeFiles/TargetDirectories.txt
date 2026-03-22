@@ -1,0 +1,2 @@
+C:/Users/akio/Documents/Projetos/flutter_odonto/android/app/.cxx/Debug/2i3v4m27/x86/CMakeFiles/edit_cache.dir
+C:/Users/akio/Documents/Projetos/flutter_odonto/android/app/.cxx/Debug/2i3v4m27/x86/CMakeFiles/rebuild_cache.dir

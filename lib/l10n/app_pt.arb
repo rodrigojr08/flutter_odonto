@@ -166,6 +166,16 @@
   "textoTraumaPermanenteTP16" : "Geminação traumática",
   "textoTraumaPermanenteTP17" : "Caracterizada por um dente de tamanho e/ou formato diferente do normal, parecendo composto por dois dentes, mas apresentando uma raiz única. Ocorre devido à uma falha na tentativa de divisão do germe dentário, resultando na incompleta formação de dois dentes.",
   "textoTraumaPermanenteTP18" : "Em último caso: PERDA DO DENTE",
-  "textoTraumaPermanenteTP19" : "Casos em que não houver indicação de manutenção do dente na boca devido mobilidade, (impossibilidade de tratamento de canal ou alteração na formação impossibilitando tratamento). Deverá ser conversado entre o dentista e o paciente as possíveis formas de tratamento, sendo a extração do dente a última opção."
+  "textoTraumaPermanenteTP19" : "Casos em que não houver indicação de manutenção do dente na boca devido mobilidade, (impossibilidade de tratamento de canal ou alteração na formação impossibilitando tratamento). Deverá ser conversado entre o dentista e o paciente as possíveis formas de tratamento, sendo a extração do dente a última opção.",
+  "stitchBadgeSafe": "Orientação validada por dentistas",
+  "stitchWelcomeTitle": "Cuidado em Cada Sorriso",
+  "stitchWelcomeSubtitle": "Continue para acessar primeiros socorros, prevenção e referências.",
+  "stitchContinue": "Continuar",
+  "stitchBadgeDentist": "Orientação especializada",
+  "stitchDashboardHeading": "Olá, como podemos ajudar agora?",
+  "stitchReferencesSubtitle": "Fontes científicas e guias profissionais",
+  "languageScreenTitle": "Escolha seu idioma",
+  "languageScreenSubtitle": "Selecione o idioma para iniciar sua jornada.",
+  "languageBadge": "Atendimento acolhedor garantido"
 
 }

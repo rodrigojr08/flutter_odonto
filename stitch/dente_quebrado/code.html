@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed": "#004558",
+              "primary": "#006d4e",
+              "surface-dim": "#d1dcd9",
+              "tertiary-dim": "#754a00",
+              "secondary-container": "#baeaff",
+              "on-tertiary-container": "#563500",
+              "on-tertiary-fixed-variant": "#623d00",
+              "on-secondary": "#f2faff",
+              "outline-variant": "#aab4b2",
+              "on-error-container": "#65000b",
+              "primary-dim": "#005f44",
+              "primary-container": "#86f8c8",
+              "tertiary-container": "#feb246",
+              "tertiary": "#855500",
+              "on-primary": "#e5fff0",
+              "tertiary-fixed": "#feb246",
+              "tertiary-fixed-dim": "#eea439",
+              "surface-container": "#e8efed",
+              "primary-fixed-dim": "#78e9bb",
+              "surface-container-high": "#e2eae7",
+              "primary-fixed": "#86f8c8",
+              "on-surface": "#2b3433",
+              "inverse-surface": "#0a0f0e",
+              "on-secondary-container": "#005971",
+              "on-primary-fixed-variant": "#00694b",
+              "on-secondary-fixed-variant": "#04647d",
+              "inverse-primary": "#8cfece",
+              "on-background": "#2b3433",
+              "surface-container-low": "#eff5f3",
+              "inverse-on-surface": "#999e9c",
+              "secondary": "#0e6781",
+              "error": "#ac3434",
+              "secondary-fixed": "#baeaff",
+              "on-primary-container": "#005e43",
+              "secondary-dim": "#005b72",
+              "on-tertiary-fixed": "#3a2300",
+              "on-surface-variant": "#58615f",
+              "on-primary-fixed": "#004933",
+              "secondary-fixed-dim": "#97defc",
+              "surface-variant": "#dbe5e2",
+              "on-error": "#fff7f6",
+              "error-container": "#f56965",
+              "on-tertiary": "#fff7f3",
+              "surface-container-lowest": "#ffffff",
+              "surface-bright": "#f6faf8",
+              "surface": "#f6faf8",
+              "outline": "#737d7b",
+              "surface-tint": "#006d4e",
+              "error-dim": "#70030f",
+              "surface-container-highest": "#dbe5e2",
+              "background": "#f6faf8"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .safe-shadow {
+        box-shadow: 0 4px 32px 0 rgba(43, 52, 51, 0.06);
+      }
+      .button-gradient {
+        background: linear-gradient(135deg, #006d4e 0%, #78e9bb 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen pb-32">
+<!-- TopAppBar Section -->
+<header class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl fixed top-0 w-full z-50">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-md mx-auto">
+<button class="text-[#006d4e] dark:text-[#98FFD9] scale-95 active:scale-90 transition-transform duration-200 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-[#006d4e] dark:text-[#98FFD9] font-['Plus_Jakarta_Sans'] font-bold text-lg tracking-tight">Traumatismo Dentalk</h1>
+<button class="text-[#006d4e] dark:text-[#98FFD9] scale-95 active:scale-90 transition-transform duration-200 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+</button>
+</div>
+</header>
+<main class="max-w-md mx-auto pt-20 px-6">
+<!-- Emergency Reassurance Badge -->
+<div class="flex justify-center mb-6">
+<span class="bg-secondary-fixed-dim text-on-secondary-fixed px-4 py-1.5 rounded-full text-xs font-bold tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                DENTIST-VERIFIED GUIDANCE
+            </span>
+</div>
+<!-- Warning Banner -->
+<div class="bg-tertiary-container rounded-lg p-5 mb-8 flex gap-4 items-start shadow-sm">
+<div class="bg-white/40 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-on-tertiary-container text-lg">Dente Quebrado</h2>
+<p class="text-on-tertiary-container/80 text-sm leading-relaxed mt-1">Aja rapidamente para salvar o dente. O tempo é crucial nestes primeiros 60 minutos.</p>
+</div>
+</div>
+<!-- Step-by-Step Instructions (Asymmetric Layout) -->
+<section class="space-y-6">
+<!-- Step 1 -->
+<div class="relative flex items-center gap-6 group">
+<div class="flex-shrink-0 w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center relative z-10 safe-shadow">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="self_improvement">self_improvement</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg flex-grow safe-shadow border-l-4 border-primary/20">
+<span class="text-xs font-bold text-primary/40 block mb-1">PASSO 01</span>
+<h3 class="font-headline font-bold text-on-surface text-base mb-1">Mantenha a calma</h3>
+<p class="text-on-surface-variant text-sm">Respire fundo. Sua tranquilidade ajudará a criança a se sentir segura.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex flex-row-reverse items-center gap-6 group">
+<div class="flex-shrink-0 w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center relative z-10 safe-shadow">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="water_drop">water_drop</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg flex-grow safe-shadow border-r-4 border-primary/20 text-right">
+<span class="text-xs font-bold text-primary/40 block mb-1">PASSO 02</span>
+<h3 class="font-headline font-bold text-on-surface text-base mb-1">Limpe a área</h3>
+<p class="text-on-surface-variant text-sm">Enxágue a boca com água morna. Use uma compressa limpa se houver sangramento.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex items-center gap-6 group">
+<div class="flex-shrink-0 w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center relative z-10 safe-shadow">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="search">search</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg flex-grow safe-shadow border-l-4 border-primary/20">
+<span class="text-xs font-bold text-primary/40 block mb-1">PASSO 03</span>
+<h3 class="font-headline font-bold text-on-surface text-base mb-1">Ache o fragmento</h3>
+<p class="text-on-surface-variant text-sm">Procure o pedaço do dente. Segure-o sempre pela parte de cima (coroa), nunca pela raiz.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative flex flex-row-reverse items-center gap-6 group">
+<div class="flex-shrink-0 w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center relative z-10 safe-shadow">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="local_beverage">local_drink</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg flex-grow safe-shadow border-r-4 border-primary/20 text-right">
+<span class="text-xs font-bold text-primary/40 block mb-1">PASSO 04</span>
+<h3 class="font-headline font-bold text-on-surface text-base mb-1">Guarde no leite</h3>
+<p class="text-on-surface-variant text-sm">Coloque o fragmento em um pote com leite frio ou saliva. Não deixe o dente secar.</p>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="relative flex items-center gap-6 group">
+<div class="flex-shrink-0 w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center relative z-10 safe-shadow">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="dentistry">dentistry</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg flex-grow safe-shadow border-l-4 border-primary/20">
+<span class="text-xs font-bold text-primary/40 block mb-1">PASSO 05</span>
+<h3 class="font-headline font-bold text-on-surface text-base mb-1">Vá ao dentista</h3>
+<p class="text-on-surface-variant text-sm">O atendimento imediato é vital para colagem e avaliação da polpa dental.</p>
+</div>
+</div>
+</section>
+<!-- Main Action CTA -->
+<div class="mt-12 mb-8">
+<button class="w-full h-16 rounded-full button-gradient text-white font-headline font-extrabold text-lg flex items-center justify-center gap-3 safe-shadow active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+                Procurar Dentista
+            </button>
+<p class="text-center text-xs text-on-surface-variant mt-4 px-6">
+                Encontramos os especialistas em odontopediatria mais próximos de você.
+            </p>
+</div>
+</main>
+<!-- BottomNavBar Section -->
+<nav class="fixed bottom-0 left-0 w-full bg-white/80 dark:bg-gray-950/80 backdrop-blur-2xl rounded-t-[2.5rem] z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] dark:shadow-none">
+<div class="flex justify-around items-center px-4 pb-8 pt-3">
+<div class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-5 py-2 hover:text-[#006d4e] dark:hover:text-[#98FFD9]">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#e8efed] dark:bg-[#006d4e]/20 text-[#006d4e] dark:text-[#98FFD9] rounded-full px-5 py-2 transition-all duration-300 ease-out scale-110">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Guide</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-5 py-2 hover:text-[#006d4e] dark:hover:text-[#98FFD9]">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Education</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-5 py-2 hover:text-[#006d4e] dark:hover:text-[#98FFD9]">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Links</span>
+</div>
+</div>
+</nav>
+</body></html>

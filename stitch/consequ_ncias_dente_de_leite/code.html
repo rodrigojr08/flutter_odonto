@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#eea439",
+              "background": "#f6faf8",
+              "error": "#ac3434",
+              "primary-container": "#86f8c8",
+              "surface-container-low": "#eff5f3",
+              "on-error-container": "#65000b",
+              "on-tertiary": "#fff7f3",
+              "surface-dim": "#d1dcd9",
+              "secondary-dim": "#005b72",
+              "on-surface-variant": "#58615f",
+              "on-background": "#2b3433",
+              "surface-container-lowest": "#ffffff",
+              "on-primary": "#e5fff0",
+              "on-primary-fixed": "#004933",
+              "on-surface": "#2b3433",
+              "surface-container-highest": "#dbe5e2",
+              "surface-container-high": "#e2eae7",
+              "secondary": "#0e6781",
+              "secondary-fixed": "#baeaff",
+              "on-primary-fixed-variant": "#00694b",
+              "tertiary": "#855500",
+              "error-container": "#f56965",
+              "surface-tint": "#006d4e",
+              "primary-dim": "#005f44",
+              "inverse-on-surface": "#999e9c",
+              "tertiary-fixed": "#feb246",
+              "surface-bright": "#f6faf8",
+              "on-tertiary-container": "#563500",
+              "outline-variant": "#aab4b2",
+              "on-secondary-container": "#005971",
+              "on-primary-container": "#005e43",
+              "on-secondary-fixed-variant": "#04647d",
+              "inverse-surface": "#0a0f0e",
+              "secondary-fixed-dim": "#97defc",
+              "secondary-container": "#baeaff",
+              "on-error": "#fff7f6",
+              "inverse-primary": "#8cfece",
+              "on-tertiary-fixed-variant": "#623d00",
+              "surface-container": "#e8efed",
+              "tertiary-dim": "#754a00",
+              "primary-fixed": "#86f8c8",
+              "tertiary-container": "#feb246",
+              "surface-variant": "#dbe5e2",
+              "on-secondary-fixed": "#004558",
+              "on-tertiary-fixed": "#3a2300",
+              "error-dim": "#70030f",
+              "primary": "#006d4e",
+              "outline": "#737d7b",
+              "surface": "#f6faf8",
+              "primary-fixed-dim": "#78e9bb",
+              "on-secondary": "#f2faff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #f6faf8; }
+        .headline-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .soft-shadow {
+            shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full max-w-md mx-auto left-0 right-0">
+<button class="text-[#006d4e] dark:text-[#98FFD9] scale-95 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-['Plus_Jakarta_Sans'] font-bold text-lg tracking-tight text-[#006d4e] dark:text-[#98FFD9]">Traumatismo Dentalk</h1>
+<button class="text-[#006d4e] dark:text-[#98FFD9] scale-95 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+</button>
+</header>
+<main class="pt-24 px-6 max-w-md mx-auto">
+<!-- Reassurance Badge -->
+<div class="flex justify-center mb-6">
+<span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed-variant text-xs font-semibold tracking-wide">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                Orientação Odontopediátrica
+            </span>
+</div>
+<!-- Hero Section -->
+<section class="mb-10 text-center">
+<h2 class="headline-font text-3xl font-extrabold text-primary mb-4 leading-tight">
+                Consequências em Dentes de Leite
+            </h2>
+<p class="text-on-surface-variant leading-relaxed text-balance">
+                O acompanhamento é essencial, pois traumas em dentes de leite podem afetar o desenvolvimento dos dentes permanentes.
+            </p>
+</section>
+<!-- Bento Grid Consequences -->
+<section class="grid grid-cols-2 gap-4 mb-10">
+<!-- Long Card: Danos ao Sucessor -->
+<div class="col-span-2 p-5 bg-surface-container-lowest rounded-lg border border-outline-variant/15 flex flex-col gap-3">
+<div class="w-12 h-12 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<div>
+<h3 class="headline-font font-bold text-on-surface">Danos ao sucessor permanente</h3>
+<p class="text-sm text-on-surface-variant mt-1">Manchas ou má formação na estrutura do novo dente.</p>
+</div>
+</div>
+<!-- Small Card: Alteração de Cor -->
+<div class="p-5 bg-surface-container-low rounded-lg flex flex-col gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+</div>
+<h3 class="headline-font font-bold text-sm text-on-surface leading-tight">Alteração de cor</h3>
+<p class="text-[11px] text-on-surface-variant">Dente acinzentado ou amarelado.</p>
+</div>
+<!-- Small Card: Reabsorção -->
+<div class="p-5 bg-surface-container-low rounded-lg flex flex-col gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</div>
+<h3 class="headline-font font-bold text-sm text-on-surface leading-tight">Reabsorção radicular</h3>
+<p class="text-[11px] text-on-surface-variant">O dente pode cair antes do tempo previsto.</p>
+</div>
+<!-- Medium Card: Retenção Prolongada -->
+<div class="col-span-1 p-5 bg-surface-container-high rounded-lg flex flex-col gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" data-icon="hourglass_top">hourglass_top</span>
+</div>
+<h3 class="headline-font font-bold text-sm text-on-surface">Retenção prolongada</h3>
+<p class="text-[11px] text-on-surface-variant">Dificuldade ou demora para o dente cair.</p>
+</div>
+<!-- Medium Card: Perda Prematura -->
+<div class="col-span-1 p-5 bg-surface-container-high rounded-lg flex flex-col gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<h3 class="headline-font font-bold text-sm text-on-surface">Perda prematura</h3>
+<p class="text-[11px] text-on-surface-variant">Queda antecipada devido ao impacto severo.</p>
+</div>
+</section>
+<!-- Informative Illustration Area -->
+<section class="bg-surface-container rounded-lg p-6 mb-12 relative overflow-hidden">
+<div class="relative z-10 flex flex-col gap-2">
+<h4 class="headline-font font-bold text-primary">Por que acompanhar?</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                    A raiz do dente de leite está muito próxima do germe do dente permanente. Qualquer inflamação ou trauma pode interferir na formação do dente que ainda vai nascer.
+                </p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 scale-150 rotate-12">
+<span class="material-symbols-outlined text-[120px]" data-icon="dentistry">dentistry</span>
+</div>
+</section>
+<!-- CTA Action -->
+<div class="px-2">
+<button class="w-full h-16 rounded-full bg-gradient-to-br from-primary to-primary-fixed-dim text-on-primary headline-font font-bold text-lg shadow-lg flex items-center justify-center gap-3 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                Agendar Avaliação de Controle
+            </button>
+<p class="text-center text-[11px] text-on-surface-variant mt-4 px-8 leading-tight">
+                Monitoramento clínico e radiográfico é recomendado a cada 3 meses após o trauma.
+            </p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full bg-white/80 dark:bg-gray-950/80 backdrop-blur-2xl rounded-t-[2.5rem] z-50 flex justify-around items-center px-4 pb-8 pt-3 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-5 py-2 hover:text-[#006d4e] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#e8efed] dark:bg-[#006d4e]/20 text-[#006d4e] dark:text-[#98FFD9] rounded-full px-5 py-2 scale-110 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Guide</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-5 py-2 hover:text-[#006d4e] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Education</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-5 py-2 hover:text-[#006d4e] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Links</span>
+</a>
+</nav>
+</body></html>

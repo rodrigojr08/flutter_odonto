@@ -20,16 +20,15 @@ import 'package:flutter_odonto/telas/telas_traumas/tela_dentes_permanentes.dart'
 import 'package:flutter_odonto/telas/telas_traumas/tela_menu_traumas.dart';
 import 'package:flutter_odonto/telas/telas_traumas/tela_menu_traumas_consequencias.dart';
 import 'package:flutter_odonto/telas/telas_traumas/tela_prevencao_trauma.dart';
+import 'package:flutter_odonto/theme/app_theme.dart';
 
 import '/sample_feature/sample_item_details_view.dart';
 import '/settings/settings_controller.dart';
 import '/settings/settings_view.dart';
 
-
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-
 
 class MyApp extends StatefulWidget {
   const MyApp({
@@ -44,14 +43,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  Locale _locale = const Locale('en');
-
-  void setLocale(Locale locale) {
-    setState(() {
-      _locale = locale;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -66,14 +57,15 @@ class _MyAppState extends State<MyApp> {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: _locale,
+          locale: widget.settingsController.locale,
           onGenerateTitle: (BuildContext context) =>
               AppLocalizations.of(context)!.appTitle,
-          theme: ThemeData(),
+          theme: AppTheme.lightTheme(),
           themeMode: widget.settingsController.themeMode,
           builder: (context, child) {
             return MediaQuery(
-              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.0)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(1.0)),
               child: child!,
             );
           },
@@ -87,7 +79,9 @@ class _MyAppState extends State<MyApp> {
                   case SampleItemDetailsView.routeName:
                     return const SampleItemDetailsView();
                   case TelaIdioma.routeName:
-                    return TelaIdioma(setLocale: setLocale);
+                    return TelaIdioma(
+                      setLocale: widget.settingsController.updateLocale,
+                    );
                   case TelaSplashTexto.routeName:
                     return const TelaSplashTexto();
                   case Home.routeName:
@@ -131,7 +125,9 @@ class _MyAppState extends State<MyApp> {
                   case DenteSaiuSemInfo.routeName:
                     return const DenteSaiuSemInfo();
                   default:
-                    return TelaIdioma(setLocale: setLocale);
+                    return TelaIdioma(
+                      setLocale: widget.settingsController.updateLocale,
+                    );
                 }
               },
             );

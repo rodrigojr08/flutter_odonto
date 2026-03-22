@@ -1,363 +1,62 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_odonto/widgetsComuns/stitch_widgets.dart';
 
-class DenteSaiuLeite extends StatefulWidget {
+class DenteSaiuLeite extends StatelessWidget {
   const DenteSaiuLeite({super.key});
 
   static const routeName = '/denteSaiuLeite';
 
   @override
-  DenteSaiuLeiteState createState() => DenteSaiuLeiteState();
-}
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
 
-class DenteSaiuLeiteState extends State<DenteSaiuLeite> {
-  final PageController _pageController = PageController();
-  int _currentPage = 0;
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
-
-   @override
-  Widget build(BuildContext context ) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.textoTituloPrimeirosSocorros),
-        centerTitle: true,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: const Icon(Icons.arrow_back, color: Colors.blue),
-        ),
-        elevation: 0,
+    return StitchScreenShell(
+      title: l10n.textoTituloPrimeirosSocorros,
+      showBack: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.center,
+            child: ReassuranceBadge(
+                label: l10n.textoPrimeirosSocorrosDenteSaiuTP7),
+          ),
+          const SizedBox(height: 20),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: Image.asset(
+              'assets/images/urgencias/dente_saiu/1.jpg',
+              height: 170,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(height: 12),
+          StitchInfoCard(
+            title: l10n.textoPrimeirosSocorrosDenteSaiuTP7,
+            content: '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP8}',
+            icon: Icons.child_care,
+          ),
+          const SizedBox(height: 12),
+          StitchInfoCard(
+            title: l10n.textoPrimeirosSocorrosDenteSaiuTP17,
+            content: '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP18}\n'
+                '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP19}\n'
+                '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP20}',
+            icon: Icons.assignment_turned_in,
+          ),
+          const SizedBox(height: 12),
+          StitchInfoCard(
+            title: l10n.textoPrimeirosSocorrosDenteSaiuTP17,
+            content: '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP21}\n'
+                '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP22}\n'
+                '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP23}\n\n'
+                '${l10n.textoPrimeirosSocorrosDenteSaiuTP18}',
+            icon: Icons.warning_amber_rounded,
+            backgroundColor: const Color(0xFFFEB246),
+          ),
+        ],
       ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints:
-              const BoxConstraints(maxWidth: 600), // Define a largura máxima
-          child: Stack(
-            children: [
-              PageView(
-                controller: _pageController,
-                scrollDirection: Axis.vertical,
-                children: [
-                  _buildPage(context),
-                  _buildPage2(context),
-                  _buildPage3(context)
-                ],
-                onPageChanged: (int page) {
-                  setState(() {
-                    _currentPage = page;
-                  });
-                },
-              ),
-              // Botão de seta para baixo
-              if (_currentPage <
-                  2) // Exibe o botão apenas se não estiver na última página
-                Positioned(
-                  bottom: 20,
-                  right: 20,
-                  child: FloatingActionButton(
-                    onPressed: () {
-                      if (_currentPage < 2) {
-                        _pageController.nextPage(
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.easeIn,
-                        );
-                      }
-                    },
-                    mini: true,
-                    backgroundColor: Colors.blue,
-                    child:
-                        const Icon(Icons.arrow_downward, color: Colors.white),
-                  ),
-                ),
-              // Botão de seta para cima
-              if (_currentPage >
-                  0) // Exibe o botão apenas se não estiver na primeira página
-                Positioned(
-                  top: 50,
-                  right: 20,
-                  child: FloatingActionButton(
-                    onPressed: () {
-                      if (_currentPage > 0) {
-                        _pageController.previousPage(
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.easeIn,
-                        );
-                      }
-                    },
-                    mini: true,
-                    backgroundColor: Colors.blue,
-                    child: const Icon(Icons.arrow_upward, color: Colors.white),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPage(BuildContext context) {
-    return Column(
-      children: [
-        const SizedBox(height: 20), // Espaço para o AppBar
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            child: Container(
-              padding: const EdgeInsets.all(15),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: const Color.fromARGB(255, 143, 203, 231),
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppLocalizations.of(context)!
-                        .textoPrimeirosSocorrosDenteSaiuTP7,
-                    style: const TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    AppLocalizations.of(context)!.textoTituloPrimeirosSocorros,
-                    style: const TextStyle(
-                      fontSize: 18,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const Divider(
-                    color: Color.fromARGB(255, 143, 203, 231),
-                    thickness: 1,
-                    height: 20,
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP8}',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const SizedBox(height: 10),
-                  Padding(
-                    padding: const EdgeInsets.all(20.0),
-                    child: Center(
-                      child: Text(
-                        AppLocalizations.of(context)!
-                            .textoPrimeirosSocorrosDenteSaiuTP17,
-                        style: const TextStyle(
-                          fontSize: 25,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.blue,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 10),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP18}',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  
-                  const SizedBox(height: 20),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP19}',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-
-                  const SizedBox(height: 20),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP20}',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-
-
-                  
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildPage2(BuildContext context) {
-    return Column(
-      children: [
-        const SizedBox(height: 5), // Espaço para o AppBar
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            child: Container(
-              padding: const EdgeInsets.all(15),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: const Color.fromARGB(255, 143, 203, 231),
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                 Text(
-                    AppLocalizations.of(context)!
-                        .textoPrimeirosSocorrosDenteSaiuTP7,
-                    style: const TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    AppLocalizations.of(context)!.textoTituloPrimeirosSocorros,
-                    style: const TextStyle(
-                      fontSize: 18,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const Divider(
-                    color: Color.fromARGB(255, 143, 203, 231),
-                    thickness: 1,
-                    height: 20,
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP21}',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP22}',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                    
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP23}',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-    Widget _buildPage3(BuildContext context) {
-    return Column(
-      children: [
-        const SizedBox(height: 5), // Espaço para o AppBar
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            child: Container(
-              padding: const EdgeInsets.all(15),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: const Color.fromARGB(255, 143, 203, 231),
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                 Text(
-                    AppLocalizations.of(context)!
-                        .textoPrimeirosSocorrosDenteSaiuTP7,
-                    style: const TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    AppLocalizations.of(context)!.textoTituloPrimeirosSocorros,
-                    style: const TextStyle(
-                      fontSize: 18,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const Divider(
-                    color: Color.fromARGB(255, 143, 203, 231),
-                    thickness: 1,
-                    height: 20,
-                  ),
-                    Center(
-                      child: Image.asset(
-                        'assets/images/icones/icon_sirene_atencao.png',
-                        width: 60,
-                        height: 60,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                      child: Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: const Color.fromARGB(255, 195, 208, 230),
-                        ),
-                        child: Text(
-                          AppLocalizations.of(context)!
-                              .textoPrimeirosSocorrosDenteSaiuTP18,
-                          style: const TextStyle(fontSize: 17),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

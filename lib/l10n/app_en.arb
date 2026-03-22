@@ -166,6 +166,16 @@
   "textoTraumaPermanenteTP16" : "Traumatic twinning",
   "textoTraumaPermanenteTP17" : "Characterized by tooth of different size and/or shape than normal, appearing to be composed of two teeth, but with single root. This occurs due to failed tooth germ division, resulting in incomplete formation of two teeth.",
   "textoTraumaPermanenteTP18" : "As last resort: TOOTH LOSS",
-  "textoTraumaPermanenteTP19" : "In cases where tooth retention is contraindicated (due to mobility, impossibility of root canal treatment or changes in formation precluding treatment), the dentist and patient should discuss the possible forms of treatment, with tooth extraction being the last resort."
+  "textoTraumaPermanenteTP19" : "In cases where tooth retention is contraindicated (due to mobility, impossibility of root canal treatment or changes in formation precluding treatment), the dentist and patient should discuss the possible forms of treatment, with tooth extraction being the last resort.",
+  "stitchBadgeSafe": "Dentist-verified guidance",
+  "stitchWelcomeTitle": "Care in Every Smile",
+  "stitchWelcomeSubtitle": "Continue to access first aid, prevention and references.",
+  "stitchContinue": "Continue",
+  "stitchBadgeDentist": "Specialized guidance",
+  "stitchDashboardHeading": "Hi, how can we help right now?",
+  "stitchReferencesSubtitle": "Scientific sources and professional guides",
+  "languageScreenTitle": "Choose your language",
+  "languageScreenSubtitle": "Select your language to start your journey.",
+  "languageBadge": "Gentle care guaranteed"
 
 }

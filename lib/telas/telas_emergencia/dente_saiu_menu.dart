@@ -3,7 +3,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_odonto/telas/telas_emergencia/dente_saiu_leite.dart';
 import 'package:flutter_odonto/telas/telas_emergencia/dente_saiu_permanente.dart';
 import 'package:flutter_odonto/telas/telas_emergencia/dente_saiu_sem_info.dart';
-
+import 'package:flutter_odonto/widgetsComuns/stitch_widgets.dart';
 
 class DenteSaiuMenu extends StatelessWidget {
   const DenteSaiuMenu({super.key});
@@ -12,222 +12,86 @@ class DenteSaiuMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.textoTituloPrimeirosSocorros),
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.blue),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black, // Cor do ícone de voltar e do título
-        elevation: 0, // Remove a sombra
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600), // Define a largura máxima
-          child: Stack(
-            children: [
-              Column(
-                children: [
-                  Expanded(
-                    child: PageView(
-                      scrollDirection: Axis.vertical,
-                      children: [
-                        _buildPage(context),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+    final l10n = AppLocalizations.of(context)!;
 
-  Widget _buildPage(BuildContext context) {
-    return Column(
-      children: [
-        const SizedBox(height: 20), // Espaço para o AppBar
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            child: Container(
-              padding: const EdgeInsets.all(15),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: const Color.fromARGB(255, 143, 203, 231),
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start, // Alinha o conteúdo à esquerda
-                children: [
-                  Text(
-                    AppLocalizations.of(context)!
-                        .textoPrimeirosSocorrosTituloDenteSaiu,
-                    style: const TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.left, // Alinha o texto à esquerda
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    AppLocalizations.of(context)!.textoTituloPrimeirosSocorros,
-                    style: const TextStyle(
-                      fontSize: 18, // Fonte menor para o texto "primeiros socorros"
-                    ),
-                    textAlign: TextAlign.left, // Alinha o texto à esquerda
-                  ),
-                  const Divider(
-                    color: Color.fromARGB(255, 143, 203, 231),
-                    thickness: 1,
-                    height: 20,
-                    indent: 0, // Define o início do Divider
-                    endIndent: 0, // Define o fim do Divider
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP1}',
-                    style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP2}',
-                    style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP3}',
-                    style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    '• ${AppLocalizations.of(context)!.textoPrimeirosSocorrosDenteSaiuTP4}',
-                    style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    textAlign: TextAlign.left,
-                  ),
-                 const SizedBox(height: 10),
-                  Padding(
-                    padding: const EdgeInsets.all(20.0),
-                    child: Center(
-                      child: Text(
-                        AppLocalizations.of(context)!
-                            .textoMenuPrimeirosSocorrosDenteMovimentou,
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.blue,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            Navigator.of(context).push(MaterialPageRoute(
-                                builder: (BuildContext context) =>
-                                    const DenteSaiuLeite()));
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color.fromARGB(255, 143, 203, 231),
-                            minimumSize: const Size(200, 50),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                          ),
-                          child: Text(
-                            AppLocalizations.of(context)!
-                            .textoPrimeirosSocorrosDenteMovimentouTP6,
-                            style: const TextStyle(
-                              color: Color.fromARGB(255, 30, 112, 255),
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        ElevatedButton(
-                          onPressed: () {
-                            Navigator.of(context).push(MaterialPageRoute(
-                                builder: (BuildContext context) =>
-                                    const DenteSaiuPermanente()));
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color.fromARGB(255, 143, 203, 231),
-                            minimumSize: const Size(200, 50),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                          ),
-                          child: Text(
-                            AppLocalizations.of(context)!
-                            .textoPrimeirosSocorrosDenteMovimentouTP8,
-                            style: const TextStyle(
-                              color: Color.fromARGB(255, 30, 112, 255),
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        ElevatedButton(
-                          onPressed: () {
-                            Navigator.of(context).push(MaterialPageRoute(
-                                builder: (BuildContext context) =>
-                                    const DenteSaiuSemInfo()));
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color.fromARGB(255, 143, 203, 231),
-                            minimumSize: const Size(200, 50),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                          ),
-                          child: Text(
-                            AppLocalizations.of(context)!
-                            .textoPrimeirosSocorrosDenteMovimentouTP21,
-                            style: const TextStyle(
-                              color: Color.fromARGB(255, 30, 112, 255),
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+    return StitchScreenShell(
+      title: l10n.textoTituloPrimeirosSocorros,
+      showBack: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.center,
+            child: ReassuranceBadge(
+                label: l10n.textoPrimeirosSocorrosTituloDenteSaiu),
+          ),
+          const SizedBox(height: 20),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: Image.asset(
+              'assets/images/urgencias/dente_saiu/1.jpg',
+              height: 180,
+              fit: BoxFit.cover,
             ),
           ),
-        ),
-      ],
+          const SizedBox(height: 12),
+          StitchInfoCard(
+            title: l10n.textoPrimeirosSocorrosTituloDenteSaiu,
+            content: '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP1}\n'
+                '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP2}\n'
+                '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP3}\n'
+                '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP4}',
+            icon: Icons.info_outline,
+          ),
+          const SizedBox(height: 14),
+          StitchInfoCard(
+            title: l10n.textoMenuPrimeirosSocorrosDenteMovimentou,
+            content: l10n.textoPrimeirosSocorrosDenteSaiuTP5,
+            icon: Icons.touch_app,
+          ),
+          const SizedBox(height: 14),
+          DashboardActionCard(
+            icon: Icons.child_friendly,
+            title: l10n.textoPrimeirosSocorrosDenteSaiuTP7,
+            imageAsset: 'assets/images/icones/icone_dente_de_leite.png',
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (BuildContext context) => const DenteSaiuLeite(),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 10),
+          DashboardActionCard(
+            icon: Icons.person,
+            title: l10n.textoPrimeirosSocorrosDenteSaiuTP9,
+            imageAsset: 'assets/images/icones/icone_dente_permanente.png',
+            highlight: true,
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (BuildContext context) =>
+                      const DenteSaiuPermanente(),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 10),
+          DashboardActionCard(
+            icon: Icons.help_outline,
+            title: l10n.textoPrimeirosSocorrosDenteSaiuTP15,
+            imageAsset: 'assets/images/urgencias/dente_saiu/2.jpg',
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (BuildContext context) => const DenteSaiuSemInfo(),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 }

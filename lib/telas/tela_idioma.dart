@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_odonto/telas/tela_splash_texto.dart';
+import 'package:flutter_odonto/widgetsComuns/stitch_widgets.dart';
 
 class TelaIdioma extends StatefulWidget {
-  final Function(Locale) setLocale;
+  final Future<void> Function(Locale) setLocale;
 
   const TelaIdioma({super.key, required this.setLocale});
 
@@ -13,86 +15,133 @@ class TelaIdioma extends StatefulWidget {
 }
 
 class TelaIdiomaState extends State<TelaIdioma> {
-@override
-Widget build(BuildContext context) {
-  final screenWidth = MediaQuery.of(context).size.width;
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final activeLocale = Localizations.localeOf(context).languageCode;
 
-  return Scaffold(
-    appBar: AppBar(
-      title: const Text('Selecione o Idioma'),
-    ),
-    body: Center(
-      child: SingleChildScrollView( // ⬅ Permite rolagem em telas pequenas
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: Padding(
-            padding: const EdgeInsets.all(16.0), // ⬅ Padding para evitar colar nas bordas
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text(
-                  'SELECIONE O IDIOMA',
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 40),
-                _buildButton('PORTUGUÊS', 'pt', 'assets/images/brazil_flag.png', screenWidth),
-                const SizedBox(height: 20),
-                _buildButton('INGLÊS', 'en', 'assets/images/eua_flag.png', screenWidth),
-                const SizedBox(height: 20),
-                _buildButton('ESPANHOL', 'es', 'assets/images/spain_flag.png', screenWidth),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
-Widget _buildButton(String label, String locale, String flagAsset, double screenWidth) {
-  double buttonWidth = screenWidth * 0.8;
-  if (buttonWidth > 260) buttonWidth = 260;
-
-  return SizedBox(
-    width: buttonWidth,
-    height: 75,
-    child: ElevatedButton(
-      onPressed: () {
-        widget.setLocale(Locale(locale));
-        Navigator.restorablePushNamed(context, TelaSplashTexto.routeName);
-      },
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color.fromARGB(255, 201, 225, 236),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        padding: const EdgeInsets.symmetric(vertical: 15),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+    return StitchScreenShell(
+      title: 'Traumatismo Dental',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Image.asset(
-            flagAsset,
-            width: 30,
-            height: 20,
+          Align(
+            alignment: Alignment.center,
+            child: ReassuranceBadge(label: l10n.textoBotaoLingua),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(height: 28),
           Text(
-            label,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Color.fromARGB(255, 30, 112, 255),
-            ),
+            l10n.textoBotaoLingua,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.headlineLarge,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.textoTelaSplash.split('\n').first,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 28),
+          _buildLanguageCard(
+            label: 'Português',
+            subtitle: 'Brazil & Portugal',
+            locale: 'pt',
+            flagAsset: 'assets/images/brazil_flag.png',
+            selected: activeLocale == 'pt',
+          ),
+          const SizedBox(height: 14),
+          _buildLanguageCard(
+            label: 'English',
+            subtitle: 'US / UK',
+            locale: 'en',
+            flagAsset: 'assets/images/eua_flag.png',
+            selected: activeLocale == 'en',
+          ),
+          const SizedBox(height: 14),
+          _buildLanguageCard(
+            label: 'Español',
+            subtitle: 'España / Latam',
+            locale: 'es',
+            flagAsset: 'assets/images/spain_flag.png',
+            selected: activeLocale == 'es',
           ),
         ],
       ),
-    ),
-  );
-}
+    );
+  }
+
+  Widget _buildLanguageCard({
+    required String label,
+    required String subtitle,
+    required String locale,
+    required String flagAsset,
+    required bool selected,
+  }) {
+    final borderColor = selected ? const Color(0xFF006D4E) : Colors.transparent;
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(26),
+      onTap: () async {
+        await widget.setLocale(Locale(locale));
+        if (!mounted) return;
+        Navigator.restorablePushNamed(context, TelaSplashTexto.routeName);
+      },
+      child: Ink(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: borderColor, width: 2),
+        ),
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: const BoxDecoration(
+                color: Color(0xFFE8EFED),
+                shape: BoxShape.circle,
+              ),
+              alignment: Alignment.center,
+              child: Image.asset(
+                flagAsset,
+                width: 40,
+                height: 40,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF2B3433),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      color: const Color(0xFF58615F),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              selected ? Icons.check_circle : Icons.chevron_right,
+              color:
+                  selected ? const Color(0xFF006D4E) : const Color(0xFF9AA5A3),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

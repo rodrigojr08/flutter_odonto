@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class TelaSplash extends StatefulWidget {
   const TelaSplash({super.key});
 
@@ -20,19 +19,19 @@ class TelaSplashState extends State<TelaSplash> {
     // });
   }
 
-@override
-Widget build(BuildContext context) {
-  final screenWidth = MediaQuery.of(context).size.width;
-  final logoSize = screenWidth < 400 ? 200.0 : 400.0;
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final logoSize = screenWidth < 400 ? 200.0 : 400.0;
 
-  return Scaffold(
-    body: Center(
-      child: Image.asset(
-        'assets/images/logo2.png',
-        width: logoSize,
-        height: logoSize,
+    return Scaffold(
+      body: Center(
+        child: Image.asset(
+          'assets/images/logo.png',
+          width: logoSize,
+          height: logoSize,
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 }

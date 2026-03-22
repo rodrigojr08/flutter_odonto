@@ -1,109 +1,75 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_odonto/widgetsComuns/stitch_widgets.dart';
 
 class CuidadosNecessarios extends StatelessWidget {
   const CuidadosNecessarios({super.key});
 
   static const routeName = '/cuidadosNecessarios';
 
-  final String title = 'Cuidados necessários';
-
   @override
   Widget build(BuildContext context) {
-    final double screenWidth = MediaQuery.of(context).size.width;
-    final double horizontalPadding = screenWidth < 600 ? 16 : 24;
+    final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.textoTituloPrimeirosSocorros),
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.blue),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
-        elevation: 0,
-      ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final double maxWidth = constraints.maxWidth > 600 ? 600 : constraints.maxWidth;
-
-          return Center(
-            child: Container(
-              width: maxWidth,
-              padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-              child: PageView(
-                scrollDirection: Axis.vertical,
-                children: [
-                  _buildPage(context, horizontalPadding),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildPage(BuildContext context, double padding) {
-    final theme = Theme.of(context).textTheme;
-
-    return Column(
-      children: [
-        const SizedBox(height: 20),
-        Expanded(
-          child: SingleChildScrollView(
-            child: Container(
-              padding: EdgeInsets.all(padding),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: const Color.fromARGB(255, 143, 203, 231),
-                  width: 1,
-                ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppLocalizations.of(context)!.textoBotaoInfoTraumaCuidados,
-                    style: theme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    AppLocalizations.of(context)!.textoTituloInformacoesTrauma,
-                    style: theme.titleMedium,
-                  ),
-                  const Divider(
-                    color: Color.fromARGB(255, 143, 203, 231),
-                    thickness: 1,
-                    height: 20,
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    ' ${AppLocalizations.of(context)!.textoCuidadosPosAtendimentoTP1}',
-                    style: theme.bodyLarge,
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    ' ${AppLocalizations.of(context)!.textoCuidadosPosAtendimentoTP2}',
-                    style: theme.bodyLarge,
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    ' ${AppLocalizations.of(context)!.textoCuidadosPosAtendimentoTP3}',
-                    style: theme.bodyLarge,
-                  ),
-                ],
-              ),
+    return StitchScreenShell(
+      title: 'Traumatismo Dental',
+      showBack: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.center,
+            child: ReassuranceBadge(label: l10n.textoTituloInformacoesTrauma),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            l10n.textoBotaoInfoTraumaCuidados,
+            style: Theme.of(context).textTheme.headlineMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Recuperacao tranquila e segura',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 18),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: Image.asset(
+              'assets/images/traumas/4.jpeg',
+              height: 180,
+              fit: BoxFit.cover,
             ),
           ),
-        ),
-      ],
+          const SizedBox(height: 12),
+          StitchInfoCard(
+            title: 'Acompanhamento',
+            content: l10n.textoCuidadosPosAtendimentoTP1,
+            icon: Icons.calendar_month,
+            backgroundColor: const Color(0xFFE4F2F7),
+          ),
+          const SizedBox(height: 12),
+          StitchInfoCard(
+            title: 'Controle clinico',
+            content: l10n.textoCuidadosPosAtendimentoTP2,
+            icon: Icons.monitor_heart,
+          ),
+          const SizedBox(height: 12),
+          StitchInfoCard(
+            title: 'Exames de retorno',
+            content: l10n.textoCuidadosPosAtendimentoTP3,
+            icon: Icons.biotech,
+            backgroundColor: const Color(0xFFEFF5F3),
+          ),
+          const SizedBox(height: 16),
+          GradientCtaButton(
+            label: 'Agendar Retorno',
+            icon: Icons.event_available,
+            onPressed: () {},
+          ),
+        ],
+      ),
     );
   }
 }

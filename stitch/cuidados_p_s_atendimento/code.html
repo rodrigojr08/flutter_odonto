@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be_Vietnam_Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#dbe5e2",
+              "on-primary-fixed": "#004933",
+              "tertiary-fixed": "#feb246",
+              "background": "#f6faf8",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e2eae7",
+              "primary-dim": "#005f44",
+              "tertiary": "#855500",
+              "tertiary-dim": "#754a00",
+              "surface-bright": "#f6faf8",
+              "on-secondary": "#f2faff",
+              "primary-fixed": "#86f8c8",
+              "on-secondary-fixed": "#004558",
+              "secondary-container": "#baeaff",
+              "on-background": "#2b3433",
+              "on-primary": "#e5fff0",
+              "secondary": "#0e6781",
+              "on-secondary-container": "#005971",
+              "on-tertiary-fixed-variant": "#623d00",
+              "primary-container": "#86f8c8",
+              "secondary-dim": "#005b72",
+              "on-tertiary-fixed": "#3a2300",
+              "secondary-fixed": "#baeaff",
+              "on-surface-variant": "#58615f",
+              "on-tertiary-container": "#563500",
+              "surface": "#f6faf8",
+              "primary": "#006d4e",
+              "surface-container": "#e8efed",
+              "inverse-primary": "#8cfece",
+              "surface-variant": "#dbe5e2",
+              "on-surface": "#2b3433",
+              "outline": "#737d7b",
+              "on-error-container": "#65000b",
+              "secondary-fixed-dim": "#97defc",
+              "tertiary-fixed-dim": "#eea439",
+              "error-container": "#f56965",
+              "on-primary-fixed-variant": "#00694b",
+              "on-secondary-fixed-variant": "#04647d",
+              "inverse-on-surface": "#999e9c",
+              "outline-variant": "#aab4b2",
+              "primary-fixed-dim": "#78e9bb",
+              "on-tertiary": "#fff7f3",
+              "inverse-surface": "#0a0f0e",
+              "on-error": "#fff7f6",
+              "error-dim": "#70030f",
+              "surface-tint": "#006d4e",
+              "error": "#ac3434",
+              "surface-dim": "#d1dcd9",
+              "surface-container-low": "#eff5f3",
+              "tertiary-container": "#feb246",
+              "on-primary-container": "#005e43"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-safe-gradient {
+            background: linear-gradient(135deg, #006d4e 0%, #78e9bb 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background font-body text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-md mx-auto">
+<button class="text-[#006d4e] scale-95 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline font-bold text-lg tracking-tight text-[#006d4e]">Traumatismo Dentalk</h1>
+<button class="text-[#006d4e] scale-95 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-6 max-w-md mx-auto space-y-8">
+<!-- Hero Section -->
+<section class="mt-4 text-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 bg-secondary-fixed-dim/30 rounded-full mb-4">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="verified">verified</span>
+<span class="text-secondary font-headline text-xs font-bold tracking-wide">Orientações do Especialista</span>
+</div>
+<h2 class="font-headline text-3xl font-extrabold tracking-tight text-on-background leading-tight mb-2">
+                Recuperação <br/>Tranquila e Segura
+            </h2>
+<p class="text-on-surface-variant text-base">
+                Siga estes passos essenciais para garantir que o sorriso do seu pequeno se recupere perfeitamente.
+            </p>
+</section>
+<!-- Bento Grid for Care Categories -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Alimentação -->
+<div class="col-span-1 bg-surface-container rounded-lg p-5 flex flex-col justify-between hover:bg-surface-container-high transition-colors">
+<div>
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="icecream">icecream</span>
+</div>
+<h3 class="font-headline font-bold text-on-background text-sm mb-1">Alimentação</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Dieta macia e fria nos primeiros dias.</p>
+</div>
+</div>
+<!-- Higiene -->
+<div class="col-span-1 bg-surface-container rounded-lg p-5 flex flex-col justify-between hover:bg-surface-container-high transition-colors">
+<div>
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="cleaning_services">cleaning_services</span>
+</div>
+<h3 class="font-headline font-bold text-on-background text-sm mb-1">Higiene</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Higiene suave com escova macia.</p>
+</div>
+</div>
+<!-- Atividades -->
+<div class="col-span-2 bg-surface-container-low rounded-lg p-6 flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="sports_kabaddi">sports_kabaddi</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-on-background text-base mb-1">Atividades</h3>
+<p class="text-sm text-on-surface-variant leading-snug">
+                        Evite esportes de contato ou atividades físicas intensas por 48 horas.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Sinais de Alerta - Urgent Highlight -->
+<section class="bg-tertiary-container/10 rounded-lg p-6 space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h3 class="font-headline font-bold text-tertiary text-lg">Sinais de Alerta</h3>
+</div>
+<p class="text-sm text-on-tertiary-container font-medium">Contate o dentista imediatamente se notar:</p>
+<ul class="grid grid-cols-2 gap-3">
+<li class="flex items-center gap-2 bg-surface-container-lowest/60 rounded-full py-2 px-3">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-xs font-semibold">Febre alta</span>
+</li>
+<li class="flex items-center gap-2 bg-surface-container-lowest/60 rounded-full py-2 px-3">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-xs font-semibold">Inchaço</span>
+</li>
+<li class="flex items-center gap-2 bg-surface-container-lowest/60 rounded-full py-2 px-3">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-xs font-semibold">Dor intensa</span>
+</li>
+<li class="flex items-center gap-2 bg-surface-container-lowest/60 rounded-full py-2 px-3">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-xs font-semibold">Dente escuro</span>
+</li>
+</ul>
+</section>
+<!-- Acompanhamento -->
+<section class="relative overflow-hidden bg-secondary-container/20 rounded-lg p-6">
+<div class="relative z-10">
+<h3 class="font-headline font-bold text-on-secondary-container text-lg mb-2">Acompanhamento</h3>
+<p class="text-sm text-on-secondary-fixed-variant leading-relaxed">
+                    Consultas de retorno são fundamentais para o controle clínico-radiográfico. Não pule esta etapa para garantir o sucesso do tratamento.
+                </p>
+</div>
+<!-- Decorative circle -->
+<div class="absolute -right-8 -bottom-8 w-24 h-24 bg-secondary-fixed-dim/20 rounded-full"></div>
+</section>
+<!-- Floating Action Button Area -->
+<div class="space-y-4 pb-8">
+<button class="w-full h-16 bg-safe-gradient text-white rounded-full font-headline font-bold text-lg shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                Agendar Retorno
+            </button>
+<button class="w-full h-14 bg-surface-container-high text-on-secondary-container rounded-full font-headline font-bold text-base active:scale-95 transition-transform flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+                Falar com Dentista
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-gray-950/80 backdrop-blur-2xl rounded-t-[2.5rem] shadow-[0_-4px_20px_rgba(0,0,0,0.04)] z-50">
+<div class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-5 py-2 hover:text-[#006d4e] transition-all">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#e8efed] dark:bg-[#006d4e]/20 text-[#006d4e] dark:text-[#98FFD9] rounded-full px-5 py-2 scale-110">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Guide</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-5 py-2 hover:text-[#006d4e] transition-all">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Language</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 px-5 py-2 hover:text-[#006d4e] transition-all">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-['Be_Vietnam_Pro'] text-[11px] font-semibold tracking-wide">Links</span>
+</div>
+</nav>
+</body></html>
