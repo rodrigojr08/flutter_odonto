@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_odonto/theme/app_theme.dart';
 import 'package:flutter_odonto/widgetsComuns/stitch_widgets.dart';
 
 class DenteSaiuLeite extends StatelessWidget {
@@ -53,7 +54,7 @@ class DenteSaiuLeite extends StatelessWidget {
                 '• ${l10n.textoPrimeirosSocorrosDenteSaiuTP23}\n\n'
                 '${l10n.textoPrimeirosSocorrosDenteSaiuTP18}',
             icon: Icons.warning_amber_rounded,
-            backgroundColor: const Color(0xFFFEB246),
+            backgroundColor: AppTheme.tertiaryContainer,
           ),
         ],
       ),

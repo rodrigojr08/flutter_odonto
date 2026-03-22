@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_odonto/theme/app_theme.dart';
 import 'package:flutter_odonto/widgetsComuns/stitch_widgets.dart';
 
 class DenteSaiuPermanente extends StatelessWidget {
@@ -36,7 +37,7 @@ class DenteSaiuPermanente extends StatelessWidget {
             title: l10n.textoPrimeirosSocorrosDenteSaiuTP9,
             content: l10n.textoPrimeirosSocorrosDenteSaiuTP18,
             icon: Icons.warning_amber_rounded,
-            backgroundColor: const Color(0xFFFEB246),
+            backgroundColor: AppTheme.tertiaryContainer,
           ),
           const SizedBox(height: 14),
           StitchStepCard(
@@ -58,12 +59,6 @@ class DenteSaiuPermanente extends StatelessWidget {
             title: l10n.textoPrimeirosSocorrosDenteSaiuTP14,
             content: l10n.textoPrimeirosSocorrosDenteSaiuTP16,
             icon: Icons.local_drink,
-          ),
-          const SizedBox(height: 18),
-          GradientCtaButton(
-            label: l10n.textoPrimeirosSocorrosDenteSaiuTP18,
-            icon: Icons.location_on,
-            onPressed: () {},
           ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_odonto/theme/app_theme.dart';
 import 'package:flutter_odonto/widgetsComuns/stitch_widgets.dart';
 
 class DenteQuebrado extends StatelessWidget {
@@ -35,7 +36,7 @@ class DenteQuebrado extends StatelessWidget {
             title: l10n.textoPrimeirosSocorrosTituloDenteQuebrou,
             content: l10n.textoPrimeirosSocorrosDenteQuebrouTP5,
             icon: Icons.warning_amber_rounded,
-            backgroundColor: const Color(0xFFFEB246),
+            backgroundColor: AppTheme.tertiaryContainer,
           ),
           const SizedBox(height: 14),
           StitchStepCard(
@@ -64,12 +65,6 @@ class DenteQuebrado extends StatelessWidget {
             title: l10n.textoPrimeirosSocorrosDenteQuebrouTP8,
             content: l10n.textoPrimeirosSocorrosDenteQuebrouTP10,
             icon: Icons.local_hospital,
-          ),
-          const SizedBox(height: 20),
-          GradientCtaButton(
-            label: l10n.textoPrimeirosSocorrosDenteQuebrouTP8,
-            icon: Icons.location_on,
-            onPressed: () {},
           ),
         ],
       ),

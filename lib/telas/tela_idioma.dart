@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_odonto/telas/tela_splash_texto.dart';
+import 'package:flutter_odonto/theme/app_theme.dart';
 import 'package:flutter_odonto/widgetsComuns/stitch_widgets.dart';
 
 class TelaIdioma extends StatefulWidget {
@@ -77,10 +78,13 @@ class TelaIdiomaState extends State<TelaIdioma> {
     required String flagAsset,
     required bool selected,
   }) {
-    final borderColor = selected ? const Color(0xFF006D4E) : Colors.transparent;
+    final borderColor = selected ? AppTheme.primary : Colors.transparent;
+    final iconColor = selected ? AppTheme.primary : AppTheme.onSurfaceVariant;
 
     return InkWell(
       borderRadius: BorderRadius.circular(26),
+      splashColor: AppTheme.primary.withAlpha(20),
+      highlightColor: AppTheme.primary.withAlpha(10),
       onTap: () async {
         await widget.setLocale(Locale(locale));
         if (!mounted) return;
@@ -88,7 +92,7 @@ class TelaIdiomaState extends State<TelaIdioma> {
       },
       child: Ink(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppTheme.surface,
           borderRadius: BorderRadius.circular(26),
           border: Border.all(color: borderColor, width: 2),
         ),
@@ -99,7 +103,7 @@ class TelaIdiomaState extends State<TelaIdioma> {
               width: 64,
               height: 64,
               decoration: const BoxDecoration(
-                color: Color(0xFFE8EFED),
+                color: AppTheme.surfaceContainer,
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
@@ -120,7 +124,7 @@ class TelaIdiomaState extends State<TelaIdioma> {
                     style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF2B3433),
+                      color: AppTheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -128,7 +132,7 @@ class TelaIdiomaState extends State<TelaIdioma> {
                     subtitle,
                     style: const TextStyle(
                       fontSize: 15,
-                      color: const Color(0xFF58615F),
+                      color: AppTheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -136,8 +140,7 @@ class TelaIdiomaState extends State<TelaIdioma> {
             ),
             Icon(
               selected ? Icons.check_circle : Icons.chevron_right,
-              color:
-                  selected ? const Color(0xFF006D4E) : const Color(0xFF9AA5A3),
+              color: iconColor,
             ),
           ],
         ),

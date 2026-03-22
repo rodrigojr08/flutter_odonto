@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_odonto/theme/app_theme.dart';
 import 'package:flutter_odonto/widgetsComuns/stitch_widgets.dart';
 
 class DenteMovimentouSemInfo extends StatelessWidget {
@@ -36,7 +37,7 @@ class DenteMovimentouSemInfo extends StatelessWidget {
             title: l10n.textoPrimeirosSocorrosDenteMovimentouTP12,
             content: l10n.textoPrimeirosSocorrosDenteSaiuTP18,
             icon: Icons.warning_amber_rounded,
-            backgroundColor: const Color(0xFFFEB246),
+            backgroundColor: AppTheme.tertiaryContainer,
           ),
         ],
       ),
